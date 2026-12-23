@@ -1,5 +1,13 @@
 # 更新日志
 
+## 0.10.20
+
+- 激活时自动清理「插件临时编码覆盖」恢复失败后残留在工作区的假尸体：
+  - 重开时临时写的 `files.encoding` / `autoGuessEncoding=false`，若恢复步骤异常或被跳过会留在工作区 settings，掐死内核猜测能力（GBK 老工程打开即乱码）
+  - 新增 cleanWorkspaceOverrideLeftovers：inspect 工作区 `autoGuessEncoding`，仅当工作区显式为 `false`、且全局本意是 `true`（判定为插件残留）时才删除回落全局；全局本意不是 true 或疑似用户/团队手写，一律不碰并留日志
+  - 判定为残留时一并清掉工作区被钉死的 `files.encoding`，让编码设置回落全局/默认
+  - 原则与 restoreKernelGuessSettings 一致：只清自己写入的残留，绝不篡改团队共享的工作区约定
+
 ## 0.10.19
 
 - 当前点开的文件显示体检：只要显示内容含乱码特征或与磁盘不一致，一律弹窗提醒（只提醒，不重开、不转码）：

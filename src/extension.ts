@@ -260,6 +260,41 @@ async function restoreKernelGuessSettings(): Promise<void> {
   }
 }
 
+// 清理「插件临时编码覆盖」恢复失败后残留在工作区的假尸体。
+// applyEncodingOverride 重开时会临时写 files.encoding / autoGuessEncoding=false，
+// restoreEncodingOverride 若恢复失败（异常/被跳过）就把临时值留在了工作区 settings，
+// 表现为：autoGuessEncoding=false 且 files.encoding 被钉死成某个值——
+// 这会掐死内核猜测能力，导致 GBK 老工程打开即乱码。
+// 判定原则与 restoreKernelGuessSettings 一致：只清自己写入的残留，用户/团队手写的绝不碰。
+async function cleanWorkspaceOverrideLeftovers(): Promise<void> {
+  try {
+    const cfg = vscode.workspace.getConfiguration("files");
+    const guessInspect = cfg.inspect<boolean>("autoGuessEncoding");
+    const encInspect = cfg.inspect<string>("encoding");
+    const wsGuess = guessInspect ? guessInspect.workspaceValue : undefined;
+    const wsEnc = encInspect ? encInspect.workspaceValue : undefined;
+    // 特征：工作区把猜测显式关成 false（用户/团队一般是开 true 或干脆不写）
+    if (wsGuess !== false) {
+      return; // 没有残留，不碰
+    }
+    const globalGuess = guessInspect ? guessInspect.globalValue : undefined;
+    // 全局本意是开猜测 → 说明工作区这个 false 是临时覆盖留下的，删掉让它回落全局
+    if (globalGuess !== true) {
+      L(`工作区残留 autoGuessEncoding=false，但全局 autoGuessEncoding=${String(globalGuess)}，无法判定为插件残留，不自动删除`);
+      return;
+    }
+    await cfg.update("autoGuessEncoding", undefined, vscode.ConfigurationTarget.Workspace);
+    L(`已清理工作区残留 autoGuessEncoding=false（插件临时覆盖恢复失败留下的假尸体）`);
+    // 若工作区同时把 files.encoding 钉死成某个值，且看起来是插件临时切过的，一并清掉
+    if (typeof wsEnc === "string" && wsEnc.length > 0) {
+      await cfg.update("encoding", undefined, vscode.ConfigurationTarget.Workspace);
+      L(`一并清理工作区残留 files.encoding=${wsEnc}（回落全局/默认）`);
+    }
+  } catch (e) {
+    L(`清理工作区编码覆盖残留失败: ${String(e)}`);
+  }
+}
+
 // 检测结果 → VSCode 命令式重开使用的编码标签
 // （utf-8 带不带 BOM 都用 utf8 打开；其余编码名原样透传）
 function vscodeEncodingLabel(enc: string): string {
@@ -3195,6 +3230,8 @@ export function activate(context: vscode.ExtensionContext) {
   } else {
     void restoreKernelGuessSettings();
   }
+  // 清理插件临时编码覆盖恢复失败后残留在工作区的假尸体（autoGuessEncoding=false 残留）
+  void cleanWorkspaceOverrideLeftovers();
 
   // 侦查内核可用的“指定编码重开”命令（命令式重开的前提）
   void detectReopenEncodingCmd();

@@ -1,0 +1,62 @@
+{
+  "meta": {
+  "schema": "utf8-conversion-report/v2",
+  "tool_version": "2.0",
+  "phase": "dry-run",
+  "started_at": "2026-12-23T14:08:31",
+  "finished_at": "2026-12-23T14:08:32",
+  "git_root": "D:\\svn\\nk8500_kmj\\encoding-switcher",
+  "mode": "dry-run",
+  "git_enumeration": "git ls-files -z --cached --others --exclude-standard",
+  "encoding_order": [
+    "BOM",
+    "strict-utf-8",
+    "gb18030"
+  ],
+  "binary_rule": "content contains NUL (checked before decoding)",
+  "eol_policy": "none",
+  "strip_bom": false,
+  "backup": false,
+  "summary": {
+    "total_enumerated": 19,
+    "git_paths_matched": 19,
+    "utf8": 18,
+    "pending_conversion": 0,
+    "unknown": 0,
+    "binary_skipped": 1,
+    "actual_written": 0,
+    "write_failed": 0,
+    "read_error": 0,
+    "converted_after_apply": 0,
+    "bom_utf8": 0,
+    "git_entries_raw": 19,
+    "missing_or_nonfile": 0,
+    "missing": 0,
+    "symlink_skipped": 0,
+    "excluded_by_ext": 0,
+    "report_self_excluded": 0,
+    "not_git_visible_requested": 0
+  }
+},
+  "files": [
+    {"path":".gitignore","status":"utf8","encoding":"utf-8","will_change":false,"change":"","eol":"crlf","eol_counts":{"crlf":6,"lf":0,"cr":0},"before_sha256":"b9307d23042a4f3f1b55c2f88cfac519bdfed69d10eeb32bfeb8ac8bbd295206","before_size":66,"planned_after_sha256":null,"planned_after_size":null,"after_sha256":"b9307d23042a4f3f1b55c2f88cfac519bdfed69d10eeb32bfeb8ac8bbd295206","after_size":66,"details":"","error":""},
+    {"path":".vscode/settings.json","status":"utf8","encoding":"utf-8","will_change":false,"change":"","eol":"crlf","eol_counts":{"crlf":1,"lf":0,"cr":0},"before_sha256":"bac6a76645c48064f198e711301492ace386110831d381f33ba68a3db6847bd4","before_size":4,"planned_after_sha256":null,"planned_after_size":null,"after_sha256":"bac6a76645c48064f198e711301492ace386110831d381f33ba68a3db6847bd4","after_size":4,"details":"","error":""},
+    {"path":".vscodeignore","status":"utf8","encoding":"utf-8","will_change":false,"change":"","eol":"crlf","eol_counts":{"crlf":20,"lf":0,"cr":0},"before_sha256":"4c16ec5a40be208fd3aa89d859412e349e08bdc33df6d00460e66c9d034fa4ca","before_size":283,"planned_after_sha256":null,"planned_after_size":null,"after_sha256":"4c16ec5a40be208fd3aa89d859412e349e08bdc33df6d00460e66c9d034fa4ca","after_size":283,"details":"","error":""},
+    {"path":"build.bat","status":"utf8","encoding":"utf-8","will_change":false,"change":"","eol":"crlf","eol_counts":{"crlf":38,"lf":0,"cr":0},"before_sha256":"8ff4bc4fa882a07e3e611836702854f2b813b1eae290f1001f62c1a199a22cf8","before_size":918,"planned_after_sha256":null,"planned_after_size":null,"after_sha256":"8ff4bc4fa882a07e3e611836702854f2b813b1eae290f1001f62c1a199a22cf8","after_size":918,"details":"","error":""},
+    {"path":"CHANGELOG.md","status":"utf8","encoding":"utf-8","will_change":false,"change":"","eol":"mixed","eol_counts":{"crlf":201,"lf":31,"cr":0},"before_sha256":"4165f8f6724a627c0c9d62e1f8e6c4e62f735af8e27585cf3fb000e2f4943800","before_size":24931,"planned_after_sha256":null,"planned_after_size":null,"after_sha256":"4165f8f6724a627c0c9d62e1f8e6c4e62f735af8e27585cf3fb000e2f4943800","after_size":24931,"details":"","error":""},
+    {"path":"config","status":"utf8","encoding":"utf-8","will_change":false,"change":"","eol":"lf","eol_counts":{"crlf":0,"lf":17,"cr":0},"before_sha256":"c1d6a5268a441b89e248dd8ac9f74e8f5f9bf9ee361ff1a40b2d17391512d9c3","before_size":466,"planned_after_sha256":null,"planned_after_size":null,"after_sha256":"c1d6a5268a441b89e248dd8ac9f74e8f5f9bf9ee361ff1a40b2d17391512d9c3","after_size":466,"details":"","error":""},
+    {"path":"convert_to_utf8.py","status":"utf8","encoding":"utf-8","will_change":false,"change":"","eol":"crlf","eol_counts":{"crlf":700,"lf":0,"cr":0},"before_sha256":"d82e2cc5e3214e12e0cb48a85c6d41bd86c1f75e92f04ef9fb9a0179a34426ca","before_size":28430,"planned_after_sha256":null,"planned_after_size":null,"after_sha256":"d82e2cc5e3214e12e0cb48a85c6d41bd86c1f75e92f04ef9fb9a0179a34426ca","after_size":28430,"details":"","error":""},
+    {"path":"esbuild.js","status":"utf8","encoding":"utf-8","will_change":false,"change":"","eol":"crlf","eol_counts":{"crlf":30,"lf":0,"cr":0},"before_sha256":"20eb73f87c4c09f7c8c6ba708dcd55e8249c0b8fb287d0aeeb87a18f27db8b92","before_size":624,"planned_after_sha256":null,"planned_after_size":null,"after_sha256":"20eb73f87c4c09f7c8c6ba708dcd55e8249c0b8fb287d0aeeb87a18f27db8b92","after_size":624,"details":"","error":""},
+    {"path":"icon.png","status":"binary","encoding":"NUL-binary","will_change":false,"change":"","eol":"","eol_counts":null,"before_sha256":"7ddb3f8acd19bfa18a0eaf4e3784dcae2115f4a314e0ec60f0e03e147ee81f60","before_size":3084,"planned_after_sha256":null,"planned_after_size":null,"after_sha256":null,"after_size":null,"details":"含 NUL 字节，未进入编码转换面","error":""},
+    {"path":"LICENSE","status":"utf8","encoding":"utf-8","will_change":false,"change":"","eol":"lf","eol_counts":{"crlf":0,"lf":21,"cr":0},"before_sha256":"91b4ecfbef9c7592dc9cc2a62f60fd3f24d545a9d790f518699cef30adc6496c","before_size":1066,"planned_after_sha256":null,"planned_after_size":null,"after_sha256":"91b4ecfbef9c7592dc9cc2a62f60fd3f24d545a9d790f518699cef30adc6496c","after_size":1066,"details":"","error":""},
+    {"path":"package-lock.json","status":"utf8","encoding":"utf-8","will_change":false,"change":"","eol":"crlf","eol_counts":{"crlf":5649,"lf":0,"cr":0},"before_sha256":"b502632b3182a06bfb7c2f73411f32f0d08e7e9994771c92d80275ce1ff3f77b","before_size":181966,"planned_after_sha256":null,"planned_after_size":null,"after_sha256":"b502632b3182a06bfb7c2f73411f32f0d08e7e9994771c92d80275ce1ff3f77b","after_size":181966,"details":"","error":""},
+    {"path":"package.json","status":"utf8","encoding":"utf-8","will_change":false,"change":"","eol":"lf","eol_counts":{"crlf":0,"lf":132,"cr":0},"before_sha256":"6de1e76f9930d4c69e659c1bae8234268677d270f39b3c68fb5e8fed242c8060","before_size":4449,"planned_after_sha256":null,"planned_after_size":null,"after_sha256":"6de1e76f9930d4c69e659c1bae8234268677d270f39b3c68fb5e8fed242c8060","after_size":4449,"details":"","error":""},
+    {"path":"README.md","status":"utf8","encoding":"utf-8","will_change":false,"change":"","eol":"mixed","eol_counts":{"crlf":93,"lf":2,"cr":0},"before_sha256":"f50497fd7f8fcc88a9d2c39a7cf0dd7ec580330fab4e213bcf5143c330edd198","before_size":9738,"planned_after_sha256":null,"planned_after_size":null,"after_sha256":"f50497fd7f8fcc88a9d2c39a7cf0dd7ec580330fab4e213bcf5143c330edd198","after_size":9738,"details":"","error":""},
+    {"path":"src/encoding.ts","status":"utf8","encoding":"utf-8","will_change":false,"change":"","eol":"lf","eol_counts":{"crlf":0,"lf":116,"cr":0},"before_sha256":"168a8be57c4128077172cd9e83a1e7dd36ca87a94e31ed696b2bcca6c78cddb5","before_size":3834,"planned_after_sha256":null,"planned_after_size":null,"after_sha256":"168a8be57c4128077172cd9e83a1e7dd36ca87a94e31ed696b2bcca6c78cddb5","after_size":3834,"details":"","error":""},
+    {"path":"src/extension.ts","status":"utf8","encoding":"utf-8","will_change":false,"change":"","eol":"mixed","eol_counts":{"crlf":3259,"lf":142,"cr":0},"before_sha256":"7c8573e0f62bd3a5dec612bda6929390708338a1f5d7a5a49e21b494381f7d06","before_size":135541,"planned_after_sha256":null,"planned_after_size":null,"after_sha256":"7c8573e0f62bd3a5dec612bda6929390708338a1f5d7a5a49e21b494381f7d06","after_size":135541,"details":"","error":""},
+    {"path":"src/repair.ts","status":"utf8","encoding":"utf-8","will_change":false,"change":"","eol":"lf","eol_counts":{"crlf":0,"lf":438,"cr":0},"before_sha256":"87bb53845401888c1e612d24832bd9a3cb05fdfde18bb2be81919f0510ed35e0","before_size":18682,"planned_after_sha256":null,"planned_after_size":null,"after_sha256":"87bb53845401888c1e612d24832bd9a3cb05fdfde18bb2be81919f0510ed35e0","after_size":18682,"details":"","error":""},
+    {"path":"test-repair.js","status":"utf8","encoding":"utf-8","will_change":false,"change":"","eol":"crlf","eol_counts":{"crlf":290,"lf":0,"cr":0},"before_sha256":"8f74f23b6cc1732fcf841c8c9ad8d1dc983a08f2d05bf070a12348cb613ebbed","before_size":10972,"planned_after_sha256":null,"planned_after_size":null,"after_sha256":"8f74f23b6cc1732fcf841c8c9ad8d1dc983a08f2d05bf070a12348cb613ebbed","after_size":10972,"details":"","error":""},
+    {"path":"tsconfig.json","status":"utf8","encoding":"utf-8","will_change":false,"change":"","eol":"crlf","eol_counts":{"crlf":14,"lf":0,"cr":0},"before_sha256":"d85bc2b51387b1a23f7685604f1d701e5756b66e7264b002487981ef9177f7bb","before_size":283,"planned_after_sha256":null,"planned_after_size":null,"after_sha256":"d85bc2b51387b1a23f7685604f1d701e5756b66e7264b002487981ef9177f7bb","after_size":283,"details":"","error":""},
+    {"path":"upLoad.sh","status":"utf8","encoding":"utf-8","will_change":false,"change":"","eol":"crlf","eol_counts":{"crlf":9,"lf":0,"cr":0},"before_sha256":"9c96fd05c1dd1085bcb21a2cf2d4f85c498742d45901159307ef8d2cc4ff5234","before_size":208,"planned_after_sha256":null,"planned_after_size":null,"after_sha256":"9c96fd05c1dd1085bcb21a2cf2d4f85c498742d45901159307ef8d2cc4ff5234","after_size":208,"details":"","error":""}
+  ]
+}
